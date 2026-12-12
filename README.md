@@ -1,5 +1,7 @@
 # Shopper Spectrum
 
+**Live app:** [Open Shopper Spectrum](https://shopper-spectrum-kgujfa6b6ltvj84hprsobg.streamlit.app/)
+
 Shopper Spectrum explores e-commerce transaction data, groups customers using Recency, Frequency, and Monetary (RFM) features, and recommends related products with item-based collaborative filtering.
 
 ## Included
