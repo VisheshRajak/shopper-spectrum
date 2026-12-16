@@ -180,6 +180,8 @@ def render_overview(bundle: dict) -> None:
     countries = bundle["insights"]["country"]
     products = bundle["insights"]["products"]
     months = bundle["insights"]["monthly"]
+    monthly_view = months.sort_values("Month").copy()
+    monthly_view["MonthLabel"] = pd.to_datetime(monthly_view["Month"]).dt.strftime("%b %Y")
     c1, c2 = st.columns(2)
     with c1:
         with st.container(border=True):
@@ -209,11 +211,11 @@ def render_overview(bundle: dict) -> None:
                 unsafe_allow_html=True,
             )
             fig = px.line(
-                months,
-                x="Month",
+                monthly_view,
+                x="MonthLabel",
                 y="Revenue",
                 markers=True,
-                labels={"Revenue": "Revenue (dataset units)", "Month": ""},
+                labels={"Revenue": "Revenue (dataset units)", "MonthLabel": ""},
                 color_discrete_sequence=["#338b83"],
             )
             fig.update_traces(
@@ -225,6 +227,7 @@ def render_overview(bundle: dict) -> None:
             )
             style_figure(fig)
             fig.update_layout(height=300)
+            fig.update_xaxes(type="category")
             st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
 
     render_section_heading(
